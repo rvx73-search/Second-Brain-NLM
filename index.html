@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<!-- saved from url=(0090)file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html -->
+<html lang="cs" class="scroll-smooth"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Druhý Mozek: NotebookLM &amp; Gemini</title>
+    <script src="./Druhý Mozek_ NotebookLM &amp; Gemini_files/saved_resource"></script>
+    <script src="./Druhý Mozek_ NotebookLM &amp; Gemini_files/chart.js.stáhnout"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .tool-card.active {
+            border-color: #d97706; /* amber-600 */
+            background-color: #fef3c7; /* amber-50 */
+        }
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.-right-6{right:-1.5rem}.right-0{right:0px}.top-0{top:0px}.top-1\/2{top:50%}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mr-2{margin-right:0.5rem}.mr-4{margin-right:1rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-64{height:16rem}.h-8{height:2rem}.min-h-\[200px\]{min-height:200px}.w-64{width:16rem}.w-8{width:2rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.origin-left{transform-origin:left}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-1\/2{--tw-translate-x:50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scroll-mt-24{scroll-margin-top:6rem}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-6{gap:1.5rem}.space-x-6 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.5rem * var(--tw-space-x-reverse));margin-left:calc(1.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-24 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(6rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(6rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.scroll-smooth{scroll-behavior:smooth}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-t{border-top-width:1px}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-blue-900\/50{border-color:rgb(30 58 138 / 0.5)}.border-emerald-900\/50{border-color:rgb(6 78 59 / 0.5)}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244 / var(--tw-border-opacity, 1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-stone-700{--tw-border-opacity:1;border-color:rgb(68 64 60 / var(--tw-border-opacity, 1))}.border-teal-100{--tw-border-opacity:1;border-color:rgb(204 251 241 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-stone-800{--tw-bg-opacity:1;background-color:rgb(41 37 36 / var(--tw-bg-opacity, 1))}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23 / var(--tw-bg-opacity, 1))}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-16{padding-bottom:4rem}.pb-24{padding-bottom:6rem}.pb-6{padding-bottom:1.5rem}.pl-5{padding-left:1.25rem}.pt-2{padding-top:0.5rem}.pt-28{padding-top:7rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-50{--tw-text-opacity:1;color:rgb(250 250 249 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.text-teal-400{--tw-text-opacity:1;color:rgb(45 212 191 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[0_0_15px_rgba\(16\2c 185\2c 129\2c 0\.1\)\]{--tw-shadow:0 0 15px rgba(16,185,129,0.1);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_15px_rgba\(59\2c 130\2c 246\2c 0\.1\)\]{--tw-shadow:0 0 15px rgba(59,130,246,0.1);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-amber-400:hover{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.hover\:text-amber-600:hover{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}.md\:w-1\/3{width:33.333333%}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:p-12{padding:3rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased leading-relaxed">
+
+    <!-- Chosen Palette: Warm Neutrals (Stone), Amber accents, Teal/Emerald functional colors -->
+    <!-- Application Structure Plan: The SPA is structured as a vertical educational journey. It starts with the "Why" (Section 1: The limits of the human brain, visualized with a radar chart), moves to the "What" (Section 2: Interactive tool definitions), then the "How" (Section 3 & 4: Architecture and a step-by-step interactive accordion tutorial). This linear but interactive flow prevents cognitive overload and allows users to explore tool details at their own pace. -->
+    <!-- Visualization & Content Choices: 
+         1. Brain Comparison -> Goal: Compare strengths -> Viz: Radar Chart (Chart.js) -> Shows human vs. AI strengths clearly.
+         2. Tools Definition -> Goal: Inform -> Viz: Interactive Cards -> User clicks to reveal details, saving space and focusing attention.
+         3. Workflow/Architecture -> Goal: Show relationships -> Viz: CSS/HTML Node Map -> Demonstrates data flow without SVG.
+         4. Practical Example -> Goal: Step-by-step guide -> Viz: Interactive Accordion Timeline -> Keeps the UI clean and guides the user sequentially. 
+         Library: Chart.js for data. Vanilla JS for interactions. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="font-bold text-xl text-amber-700 tracking-tight">🧠 Druhý Mozek</div>
+            <div class="hidden md:flex space-x-6">
+                <a href="file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html#potreba" class="text-sm font-medium hover:text-amber-600 transition-colors">1. Proč?</a>
+                <a href="file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html#nastroje" class="text-sm font-medium hover:text-amber-600 transition-colors">2. Nástroje</a>
+                <a href="file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html#orchestrace" class="text-sm font-medium hover:text-amber-600 transition-colors">3. Orchestrace</a>
+                <a href="file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html#priklad" class="text-sm font-medium hover:text-amber-600 transition-colors">4. Praxe</a>
+                <a href="file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html#zdroje" class="text-sm font-medium hover:text-amber-600 transition-colors">5. Zdroje</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-28 pb-16 px-4 text-center max-w-4xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-stone-900 mb-6 leading-tight">
+            Vybudujte si <span class="text-amber-600">Druhý mozek</span> s AI
+        </h1>
+        <p class="text-lg md:text-xl text-stone-600 mb-8">
+            Kompletní průvodce pro začátečníky: Jak využít Google Gemini k orchestraci NotebookLM a Google Drive pro maximální produktivitu a kreativitu.
+        </p>
+        <a href="file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html#potreba" class="inline-block bg-amber-600 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-amber-700 hover:-translate-y-0.5 transition-all">
+            Začít průzkum
+        </a>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-24">
+
+        <section id="potreba" class="scroll-mt-24">
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-stone-100">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="inline-flex items-center justify-center p-3 bg-red-100 text-red-600 rounded-xl mb-6 text-2xl">🧩</div>
+                        <h2 class="text-3xl font-bold mb-4">Lidský mozek: Stroj na nápady, ne na ukládání</h2>
+                        <p class="text-stone-600 mb-4">
+                            Náš biologický mozek je mistrovské dílo evoluce. Je nepřekonatelný v kreativitě, empatii a propojování zdánlivě nesouvisejících konceptů. Má však zásadní slabinu: <strong>jeho paměťová kapacita a schopnost přesně vybavit fakta jsou omezené.</strong>
+                        </p>
+                        <ul class="space-y-3 text-stone-700 mb-6">
+                            <li class="flex items-start">
+                                <span class="text-amber-500 mr-2">✓</span>
+                                <span><strong>Silné stránky:</strong> Představivost, abstraktní myšlení, rychlé rozhodování v nejistotě.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-amber-500 mr-2">✗</span>
+                                <span><strong>Slabé stránky:</strong> Ztráta kontextu, kognitivní přetížení z množství dat, zapomínání přesných zdrojů.</span>
+                            </li>
+                        </ul>
+                        <p class="text-stone-600 font-medium bg-stone-50 p-4 rounded-lg border border-stone-200">
+                            "Váš mozek je na to, aby myšlenky vytvářel, ne aby je držel." – David Allen. Proto potřebujeme "Druhý mozek" – digitální systém, který uchová detaily, abychom my mohli tvořit.
+                        </p>
+                    </div>
+                    <div class="w-full flex flex-col items-center">
+                        <h3 class="text-center text-sm font-semibold text-stone-500 uppercase tracking-wide mb-4">Porovnání schopností</h3>
+                        <div class="chart-container">
+                            <canvas id="brainChart" width="471" height="400" style="display: block; box-sizing: border-box; height: 400px; width: 471px;"></canvas>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-4 text-center">Graf ukazuje doplňující se vlastnosti biologického mozku a AI systému.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nastroje" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold mb-4">Nástroje pro váš digitální mozek</h2>
+                <p class="text-stone-600">
+                    Pro vytvoření funkčního systému nepotřebujete desítky aplikací. Stačí vám tři výkonné nástroje z ekosystému Google, které spolu dokonale spolupracují. Klikněte na nástroje pro detail.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <button class="tool-card active p-6 bg-white rounded-2xl border-2 border-transparent shadow-sm hover:shadow-md transition-all text-left group" data-target="info-drive">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform origin-left">📁</div>
+                    <h3 class="text-xl font-bold mb-2">Google Drive</h3>
+                    <p class="text-stone-500 text-sm">Vaše paměťová karta</p>
+                </button>
+                <button class="tool-card p-6 bg-white rounded-2xl border-2 border-transparent shadow-sm hover:shadow-md transition-all text-left group" data-target="info-notebook">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform origin-left">📚</div>
+                    <h3 class="text-xl font-bold mb-2">NotebookLM</h3>
+                    <p class="text-stone-500 text-sm">Váš osobní výzkumník</p>
+                </button>
+                <button class="tool-card p-6 bg-white rounded-2xl border-2 border-transparent shadow-sm hover:shadow-md transition-all text-left group" data-target="info-gemini">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform origin-left">🤖</div>
+                    <h3 class="text-xl font-bold mb-2">Google Gemini</h3>
+                    <p class="text-stone-500 text-sm">Dirigent a tvůrce</p>
+                </button>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl border border-stone-200 shadow-inner min-h-[200px]">
+                <div id="info-drive" class="tool-info-content block animation-fade">
+                    <h4 class="text-2xl font-bold text-teal-700 mb-3 flex items-center">
+                        <span class="mr-2">📁</span> Google Drive: Paměťová karta
+                    </h4>
+                    <p class="text-stone-600 mb-4">
+                        Základem každého druhého mozku jsou <strong>data</strong>. Google Drive slouží jako primární úložiště vašich dokumentů, PDF knih, poznámek z porad, tabulek a výzkumných zpráv.
+                    </p>
+                    <ul class="list-disc pl-5 text-stone-600 space-y-1">
+                        <li>Úložiště zdrojových dat (PDF, Docs, TXT).</li>
+                        <li>Místo, kam si odkládáte vše zajímavé.</li>
+                        <li>Organizace do složek podle projektů nebo témat.</li>
+                    </ul>
+                </div>
+                
+                <div id="info-notebook" class="tool-info-content hidden">
+                    <h4 class="text-2xl font-bold text-emerald-700 mb-3 flex items-center">
+                        <span class="mr-2">📚</span> NotebookLM: Osobní výzkumník
+                    </h4>
+                    <p class="text-stone-600 mb-4">
+                        NotebookLM je unikátní AI asistent zaměřený na <strong>grounding (ukotvení)</strong>. Nahrajete do něj dokumenty z vašeho Drive a on se stane expertem POUZE na tyto dokumenty. Nehalucinuje fakta z internetu, striktně se drží vašich zdrojů a vždy uvádí přesné citace.
+                    </p>
+                    <ul class="list-disc pl-5 text-stone-600 space-y-1">
+                        <li>Rychlé shrnutí stovek stran textu.</li>
+                        <li>Kladení otázek přímo nad vašimi specifickými daty.</li>
+                        <li>Tvorba automatických průvodců studiem, FAQ a "Audio přehledů" (podcastů).</li>
+                    </ul>
+                </div>
+
+                <div id="info-gemini" class="tool-info-content hidden">
+                    <h4 class="text-2xl font-bold text-blue-700 mb-3 flex items-center">
+                        <span class="mr-2">🤖</span> Google Gemini: Dirigent a tvůrce
+                    </h4>
+                    <p class="text-stone-600 mb-4">
+                        Zatímco NotebookLM zná vaše data, Gemini má <strong>obrovský všeobecný přehled, kreativitu a schopnost tvořit výstupy</strong>. Gemini orchestruje celý proces: vezme precizní, ozdrojovaná data z NotebookLM a přetaví je do finální podoby (článek, e-mail, prezentace).
+                    </p>
+                    <ul class="list-disc pl-5 text-stone-600 space-y-1">
+                        <li>Rozšiřování myšlenek a kreativní psaní.</li>
+                        <li>Strukturování a formátování výstupů.</li>
+                        <li>Kritická oponentura vašich nápadů (ďáblův advokát).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="orchestrace" class="scroll-mt-24">
+            <div class="bg-stone-900 text-stone-50 rounded-3xl p-8 md:p-12 shadow-xl overflow-hidden relative">
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold mb-6 text-amber-400">Architektura: Jak to funguje dohromady?</h2>
+                    <p class="text-stone-300 mb-10 max-w-3xl">
+                        Klíčem k úspěchu není používat tyto nástroje izolovaně, ale vytvořit plynulý tok informací. Představte si to jako továrnu na myšlenky. Gemini řídí celou výrobu, NotebookLM zpracovává suroviny a Drive je sklad.
+                    </p>
+
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto">
+                        
+                        <div class="bg-stone-800 p-6 rounded-2xl w-full md:w-1/3 text-center border border-stone-700 relative">
+                            <div class="text-4xl mb-2">📥</div>
+                            <h4 class="font-bold text-teal-400 mb-2">1. Sběr</h4>
+                            <p class="text-sm text-stone-400">Google Drive</p>
+                            <p class="text-xs text-stone-500 mt-2 mt-2 pt-2 border-t border-stone-700">Ukládáte PDF, studie a poznámky do složky.</p>
+                            
+                            <div class="hidden md:block absolute -right-6 top-1/2 -translate-y-1/2 text-2xl text-stone-600">➔</div>
+                            <div class="block md:hidden text-2xl text-stone-600 my-2">⬇</div>
+                        </div>
+
+                        <div class="bg-stone-800 p-6 rounded-2xl w-full md:w-1/3 text-center border border-emerald-900/50 relative shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                            <div class="text-4xl mb-2">🔍</div>
+                            <h4 class="font-bold text-emerald-400 mb-2">2. Analýza</h4>
+                            <p class="text-sm text-stone-400">NotebookLM</p>
+                            <p class="text-xs text-stone-500 mt-2 mt-2 pt-2 border-t border-stone-700">Propojíte s Drive. Vytěžíte přesná data, citace a shrnutí.</p>
+                            
+                            <div class="hidden md:block absolute -right-6 top-1/2 -translate-y-1/2 text-2xl text-stone-600">➔</div>
+                            <div class="block md:hidden text-2xl text-stone-600 my-2">⬇</div>
+                        </div>
+
+                        <div class="bg-stone-800 p-6 rounded-2xl w-full md:w-1/3 text-center border border-blue-900/50 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+                            <div class="text-4xl mb-2">✨</div>
+                            <h4 class="font-bold text-blue-400 mb-2">3. Tvorba</h4>
+                            <p class="text-sm text-stone-400">Google Gemini</p>
+                            <p class="text-xs text-stone-500 mt-2 mt-2 pt-2 border-t border-stone-700">Vložíte poznatky z NotebookLM a necháte Gemini vytvořit finální výstup.</p>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+            </div>
+        </section>
+
+        <section id="priklad" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold mb-4">Praxe: Step-by-Step vytvoření Druhého mozku</h2>
+            <p class="text-stone-600 mb-10 max-w-3xl">
+                Ukažme si tento postup na praktickém příkladu: <strong>Dostali jste za úkol zpracovat rešerši o vlivu umělé inteligence na trh práce a napsat z toho článek.</strong> Máte k dispozici 5 obsáhlých PDF reportů.
+            </p>
+
+            <div class="space-y-4 max-w-4xl mx-auto">
+                
+                <!-- Step 1 -->
+                <div class="border border-stone-200 rounded-2xl overflow-hidden bg-white">
+                    <button class="step-toggle w-full px-6 py-4 flex items-center justify-between bg-stone-50 hover:bg-stone-100 transition-colors bg-stone-100" data-target="step1">
+                        <div class="flex items-center">
+                            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-teal-100 text-teal-700 font-bold mr-4 text-sm">1</span>
+                            <h3 class="font-semibold text-lg text-stone-800">Naplnění "paměťové karty" (Drive)</h3>
+                        </div>
+                        <span class="text-stone-400 icon-expand">▲</span>
+                    </button>
+                    <div id="step1" class="step-content px-6 pb-6 pt-2 border-t border-stone-100 active">
+                        <p class="text-stone-600 mb-3">Začněte tím, že si informace zorganizujete na jednom místě.</p>
+                        <ol class="list-decimal pl-5 space-y-2 text-stone-700 text-sm">
+                            <li>Otevřete si svůj Google Drive.</li>
+                            <li>Vytvořte novou složku, například s názvem <code class="bg-stone-100 px-1 rounded text-stone-800">Projekt_AI_TrhPrace</code>.</li>
+                            <li>Nahrajte do této složky všech 5 obdržených PDF reportů, případně i odkazy na zajímavé weby zkopírované do Google Dokumentu.</li>
+                        </ol>
+                        <div class="mt-4 p-3 bg-teal-50 border border-teal-100 rounded text-teal-800 text-sm flex items-start">
+                            <span class="mr-2">💡</span>
+                            <span><strong>Tip:</strong> Drive slouží jako hrubé úložiště. Nemusíte texty číst, jen je zde shromážděte.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="border border-stone-200 rounded-2xl overflow-hidden bg-white">
+                    <button class="step-toggle w-full px-6 py-4 flex items-center justify-between bg-stone-50 hover:bg-stone-100 transition-colors" data-target="step2">
+                        <div class="flex items-center">
+                            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold mr-4 text-sm">2</span>
+                            <h3 class="font-semibold text-lg text-stone-800">Vytěžení faktů pomocí NotebookLM</h3>
+                        </div>
+                        <span class="text-stone-400 icon-expand">▼</span>
+                    </button>
+                    <div id="step2" class="step-content px-6 pb-6 pt-2 border-t border-stone-100">
+                        <p class="text-stone-600 mb-3">Nyní propojíme hrubá data s nástrojem pro analýzu.</p>
+                        <ol class="list-decimal pl-5 space-y-2 text-stone-700 text-sm">
+                            <li>Přejděte na <a href="file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html#" class="text-blue-600 hover:underline">notebooklm.google.com</a> a vytvořte nový zápisník (Notebook).</li>
+                            <li>Klikněte na "Přidat zdroje" (Add sources) a vyberte "Google Drive".</li>
+                            <li>Vyberte složku <code class="bg-stone-100 px-1 rounded text-stone-800">Projekt_AI_TrhPrace</code>, kterou jste vytvořili v kroku 1.</li>
+                            <li>Nyní NotebookLM zná vaše dokumenty. Zeptejte se jej v chatu: <em>"Jaké jsou 3 hlavní pozitivní a 3 negativní dopady AI na trh práce podle nahraných dokumentů? Uveď konkrétní statistiky."</em></li>
+                            <li>NotebookLM vygeneruje odpověď a připojí malé značky (citace) s odkazem přímo na stranu v PDF, odkud informaci čerpal. Zkopírujte si tento výstup.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="border border-stone-200 rounded-2xl overflow-hidden bg-white">
+                    <button class="step-toggle w-full px-6 py-4 flex items-center justify-between bg-stone-50 hover:bg-stone-100 transition-colors" data-target="step3">
+                        <div class="flex items-center">
+                            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold mr-4 text-sm">3</span>
+                            <h3 class="font-semibold text-lg text-stone-800">Orchestrace tvorby v Gemini</h3>
+                        </div>
+                        <span class="text-stone-400 icon-expand">▼</span>
+                    </button>
+                    <div id="step3" class="step-content px-6 pb-6 pt-2 border-t border-stone-100">
+                        <p class="text-stone-600 mb-3">Máte přesná data. Nyní je potřebujeme přetvořit do čtivého článku s pomocí obecné inteligence.</p>
+                        <ol class="list-decimal pl-5 space-y-2 text-stone-700 text-sm">
+                            <li>Otevřete <a href="file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html#" class="text-blue-600 hover:underline">gemini.google.com</a>.</li>
+                            <li>Vložte prompt, který obsahuje zkopírovaná data z NotebookLM:
+                                <div class="bg-stone-800 text-stone-300 p-3 rounded mt-2 text-xs font-mono mb-2">
+                                    "Chovej se jako odborný publicista. Napíšeš článek pro laiky o vlivu AI na trh práce. Zde jsou podklady z mé rešerše (přísně se jich drž): [VLOŽTE VÝSTUP Z NOTEBOOKLM].<br><br>Článek musí mít chytlavý nadpis, perex, 3 odstavce a závěrečné shrnutí. Použij přátelský, ale profesionální tón."
+                                </div>
+                            </li>
+                            <li>Gemini převezme hrubá, ale 100% přesná data z vašeho výzkumu a využije své literární schopnosti k napsání plynulého, strukturovaného článku.</li>
+                        </ol>
+                        <div class="mt-4 p-3 bg-blue-50 border border-blue-100 rounded text-blue-800 text-sm flex items-start">
+                            <span class="mr-2">🎯</span>
+                            <span><strong>Výsledek:</strong> Máte článek, který je kreativně napsaný (díky Gemini), ale fakticky podložený vašimi vlastními dokumenty z Drive (díky NotebookLM). Zcela bez halucinací.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="zdroje" class="scroll-mt-24">
+            <div class="bg-amber-50 rounded-3xl p-8 md:p-12 border border-amber-100">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4 text-stone-900">Shrnutí</h2>
+                        <p class="text-stone-700 mb-4">
+                            Vytvoření "druhého mozku" není o tom, že za vás AI udělá veškeré myšlení. Je to o uvolnění kapacity vašeho vlastního biologického mozku.
+                        </p>
+                        <ul class="space-y-2 text-stone-700 font-medium">
+                            <li class="flex items-center"><span class="text-amber-500 mr-2">✓</span> Drive si pamatuje soubory.</li>
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✓</span> NotebookLM čte, chápe kontext a vyhledává ve vašich datech.</li>
+                            <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span> Gemini tvoří, syntetizuje a píše.</li>
+                            <li class="flex items-center"><span class="text-red-500 mr-2">✓</span> <strong>Vy rozhodujete a řídíte celý proces.</strong></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-4 text-stone-900">Další studium (Doporučená literatura)</h3>
+                        <div class="space-y-4">
+                            <a href="file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html#" class="block p-4 bg-white rounded-xl border border-stone-200 hover:border-amber-400 transition-colors shadow-sm">
+                                <div class="font-bold text-stone-800">Building a Second Brain (Kniha)</div>
+                                <div class="text-sm text-stone-500">Tiago Forte - Kniha vysvětlující metodiku osobního managementu znalostí.</div>
+                            </a>
+                            <a href="file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html#" class="block p-4 bg-white rounded-xl border border-stone-200 hover:border-amber-400 transition-colors shadow-sm">
+                                <div class="font-bold text-stone-800">Oficiální dokumentace NotebookLM</div>
+                                <div class="text-sm text-stone-500">Google - Návody na efektivní využití zdrojů a psaní promptů.</div>
+                            </a>
+                            <a href="file://x00-fr-repo1dmz.pcr.inetmv/X81-DATA$/DO-PCR/rv303897/gemini-code-1779701595048.html#" class="block p-4 bg-white rounded-xl border border-stone-200 hover:border-amber-400 transition-colors shadow-sm">
+                                <div class="font-bold text-stone-800">Kurz: Prompt Engineering pro Gemini</div>
+                                <div class="text-sm text-stone-500">Online kurzy o tom, jak lépe orchestrovat AI modely.</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-8 text-center text-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>Vytvořeno pro začínající a mírně pokročilé uživatele AI nástrojů. Odborný průvodce AI orchestrem.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Radar Chart Setup (Chart.js)
+            const ctx = document.getElementById('brainChart').getContext('2d');
+            
+            const data = {
+                labels: [
+                    'Kreativita & Imaginace', 
+                    'Emoční inteligence', 
+                    'Kapacita paměti (fakta)', 
+                    'Rychlost zpracování dat', 
+                    'Udržení kontextu (stovky stran)'
+                ],
+                datasets: [
+                    {
+                        label: 'Lidský mozek',
+                        data: [95, 98, 30, 40, 20],
+                        fill: true,
+                        backgroundColor: 'rgba(217, 119, 6, 0.2)', // amber
+                        borderColor: 'rgb(217, 119, 6)',
+                        pointBackgroundColor: 'rgb(217, 119, 6)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(217, 119, 6)'
+                    },
+                    {
+                        label: 'AI Druhý Mozek (NotebookLM+Gemini)',
+                        data: [50, 5, 95, 100, 95],
+                        fill: true,
+                        backgroundColor: 'rgba(16, 185, 129, 0.2)', // emerald
+                        borderColor: 'rgb(16, 185, 129)',
+                        pointBackgroundColor: 'rgb(16, 185, 129)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(16, 185, 129)'
+                    }
+                ]
+            };
+
+            const config = {
+                type: 'radar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0,0,0,0.1)' },
+                            grid: { color: 'rgba(0,0,0,0.1)' },
+                            pointLabels: {
+                                font: { size: 11, family: "'Inter', sans-serif" },
+                                color: '#57534e'
+                            },
+                            ticks: { display: false, min: 0, max: 100 }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: { family: "'Inter', sans-serif" }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(28, 25, 23, 0.9)',
+                            titleFont: { size: 14, family: "'Inter', sans-serif" },
+                            bodyFont: { size: 13, family: "'Inter', sans-serif" },
+                            padding: 12,
+                            cornerRadius: 8
+                        }
+                    }
+                }
+            };
+
+            new Chart(ctx, config);
+
+            // 2. Tool Cards Interaction
+            const toolCards = document.querySelectorAll('.tool-card');
+            const infoContents = document.querySelectorAll('.tool-info-content');
+
+            toolCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Remove active from all
+                    toolCards.forEach(c => c.classList.remove('active'));
+                    infoContents.forEach(content => {
+                        content.classList.add('hidden');
+                        content.classList.remove('block');
+                    });
+
+                    // Add active to clicked
+                    card.classList.add('active');
+                    const targetId = card.getAttribute('data-target');
+                    const targetContent = document.getElementById(targetId);
+                    
+                    targetContent.classList.remove('hidden');
+                    targetContent.classList.add('block');
+                });
+            });
+
+            // 3. Step-by-Step Accordion
+            const stepToggles = document.querySelectorAll('.step-toggle');
+            
+            stepToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const targetId = toggle.getAttribute('data-target');
+                    const content = document.getElementById(targetId);
+                    const icon = toggle.querySelector('.icon-expand');
+                    
+                    const isCurrentlyActive = content.classList.contains('active');
+                    
+                    // Close all first (optional: if you want only one open at a time)
+                    document.querySelectorAll('.step-content').forEach(c => c.classList.remove('active'));
+                    document.querySelectorAll('.icon-expand').forEach(i => i.textContent = '▼');
+                    document.querySelectorAll('.step-toggle').forEach(t => t.classList.remove('bg-stone-100'));
+
+                    if (!isCurrentlyActive) {
+                        content.classList.add('active');
+                        icon.textContent = '▲';
+                        toggle.classList.add('bg-stone-100');
+                    }
+                });
+            });
+            
+            // Open first step by default
+            if(stepToggles.length > 0) {
+                stepToggles[0].click();
+            }
+        });
+    </script>
+
+</body></html>
